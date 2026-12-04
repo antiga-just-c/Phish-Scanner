@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- Meta Tags for SEO and Accessibility -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b1220" />
+    <meta name="description" content="Machine learning architecture, PhiUSIIL dataset methodology, and technical documentation for The Phish & Scanner." />
+    <meta name="keywords" content="phishing, URL scanner, threat intelligence, machine learning, random forest, PhiUSIIL dataset, technical documentation" />
+    <meta name="author" content="Justine C. Antiga" />
+    <title>About &amp; ML Documentation | The Phish &amp; Scanner</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/favicon-32x32.png') }}" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles1.css') }}" />
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar" aria-label="Sidebar navigation">
+        <a class="brand" href="{{ url_for('index') }}" aria-label="The Phish and Scanner console">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 19 6v5c0 4.6-2.9 8.2-7 10-4.1-1.8-7-5.4-7-10V6l7-3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="brand-copy"><strong>The Phish <span>&amp;</span> Scanner</strong><small>LINK SECURITY</small></span>
+        </a>
+
+        <p class="nav-caption">OPERATIONS</p>
+        <nav class="side-nav" aria-label="Main navigation">
+          <a class="nav-link" href="{{ url_for('index') }}#dashboard"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.7"/><rect x="14" y="3" width="7" height="5" rx="1.5" stroke="currentColor" stroke-width="1.7"/><rect x="14" y="11" width="7" height="10" rx="1.5" stroke="currentColor" stroke-width="1.7"/><rect x="3" y="14" width="8" height="7" rx="1.5" stroke="currentColor" stroke-width="1.7"/></svg><span>Dashboard</span></a>
+          <a class="nav-link" href="{{ url_for('index') }}#scanner"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M10 13.5a4.9 4.9 0 0 0 7 0l2-2a5 5 0 0 0-7-7L11 5.5M14 10.5a4.9 4.9 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>URL Scanner</span><span class="nav-count">LIVE</span></a>
+          <a class="nav-link" href="{{ url_for('index') }}#history"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M3 3v5h5m4-1v5l3 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Scan History</span></a>
+          <a class="nav-link active" href="{{ url_for('about') }}" aria-current="page"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M12 16v-4m0-4h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>About &amp; Docs</span></a>
+        </nav>
+
+        <div class="sidebar-spacer"></div>
+        <div class="sidebar-note">
+          <span class="note-icon" aria-hidden="true">✓</span>
+          <p><strong>Random Forest v3 Online</strong><br />18 lexical &amp; structural URL features active.</p>
+        </div>
+        <div class="sidebar-user">
+          <span class="avatar" aria-hidden="true">SOC</span>
+          <span><strong>Threat Defense Node</strong><small>PhiUSIIL Classifier · Ready</small></span>
+          <span class="user-menu" aria-hidden="true">●</span>
+        </div>
+      </aside>
+
+      <main class="main-area" id="main-content">
+        <header class="topbar" id="top">
+          <div class="breadcrumb"><span>Threat Operations</span><span aria-hidden="true">/</span><strong>Model Documentation</strong></div>
+          <div class="topbar-actions">
+            <button class="icon-button mobile-menu-button" id="mobile-menu-button" type="button" aria-label="Open navigation" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+            <a class="view-all-button" href="{{ url_for('index') }}#scanner">Launch Scanner ↗</a>
+          </div>
+        </header>
+
+        <div class="dashboard-content">
+          <section class="welcome-row" aria-labelledby="about-title">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-dot"></span> TECHNICAL DOCUMENTATION &amp; ML ARCHITECTURE</p>
+              <h1 id="about-title">About The Phish &amp; Scanner <span aria-hidden="true">✦</span></h1>
+              <p class="welcome-copy">A machine learning threat detection system engineered to identify phishing URLs through zero-execution lexical and structural analysis.</p>
+            </div>
+            <div class="date-chip"><span class="calendar-icon" aria-hidden="true">▦</span><span>MODEL: RANDOM FOREST V3</span></div>
+          </section>
+
+          <!-- MODEL OVERVIEW METRICS -->
+          <section class="stats-grid" aria-label="Model specifications">
+            <article class="stat-card">
+              <div class="stat-top"><span class="stat-label">Algorithm</span><span class="stat-icon blue">RF</span></div>
+              <div class="stat-value">Random Forest <span class="stat-change">v3</span></div>
+              <p class="stat-foot">Ensemble decision tree classifier</p>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-top"><span class="stat-label">Training Dataset</span><span class="stat-icon green">DS</span></div>
+              <div class="stat-value">PhiUSIIL <span class="stat-change">UCI</span></div>
+              <p class="stat-foot">Phishing URL benchmark corpus</p>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-top"><span class="stat-label">Feature Vector</span><span class="stat-icon violet">18</span></div>
+              <div class="stat-value">18 <span class="value-unit">Features</span></div>
+              <p class="stat-foot">Pure lexical &amp; URL structural signals</p>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-top"><span class="stat-label">Execution Mode</span><span class="stat-icon amber">0x</span></div>
+              <div class="stat-value">Static <span class="stat-change">Safe</span></div>
+              <p class="stat-foot">Zero remote page fetching</p>
+            </article>
+          </section>
+
+          <!-- PIPELINE & METHODOLOGY -->
+          <section class="primary-grid" aria-label="Architecture and pipeline">
+            <article class="panel" aria-labelledby="overview-heading">
+              <div class="panel-heading">
+                <div>
+                  <span class="panel-kicker">01 · PROJECT OVERVIEW</span>
+                  <h2 id="overview-heading">Why Lexical Machine Learning?</h2>
+                  <p>Traditional blocklists fail against newly registered zero-day phishing domains. This system evaluates the anatomy of the URL string itself before a connection is ever established.</p>
+                </div>
+              </div>
+              <div class="indicator-list">
+                <div>
+                  <span class="indicator-icon good" aria-hidden="true">✓</span>
+                  <span><strong>URL Normalization</strong> — Standardizes protocol schemes, strips root trailing slashes, and aligns bare domains with PhiUSIIL training conventions.</span>
+                  <strong>Step 1</strong>
+                </div>
+                <div>
+                  <span class="indicator-icon good" aria-hidden="true">✓</span>
+                  <span><strong>Feature Engineering</strong> — Extracts 18 mathematical ratios, character frequencies, subdomain depths, and obfuscation markers in milliseconds.</span>
+                  <strong>Step 2</strong>
+                </div>
+                <div>
+                  <span class="indicator-icon good" aria-hidden="true">✓</span>
+                  <span><strong>Probability Calibration</strong> — Computes class probabilities via <code>predict_proba()</code> to generate a 0–100 risk score and confidence rating.</span>
+                  <strong>Step 3</strong>
+                </div>
+              </div>
+            </article>
+
+            <article class="panel" aria-labelledby="stack-heading">
+              <div class="panel-heading">
+                <div>
+                  <span class="panel-kicker">02 · SYSTEM STACK &amp; ARTIFACTS</span>
+                  <h2 id="stack-heading">Implementation Pipeline</h2>
+                  <p>End-to-end Python inference service integrated into a Flask web console.</p>
+                </div>
+              </div>
+              <div class="indicator-list">
+                <div>
+                  <span class="indicator-icon good" aria-hidden="true">PY</span>
+                  <span><strong>Inference Engine (<code>predictor.py</code>)</strong> — Loads <code>random_forest_v3.joblib</code> and aligns feature columns via <code>feature_columns.json</code>.</span>
+                  <strong>Scikit-Learn</strong>
+                </div>
+                <div>
+                  <span class="indicator-icon good" aria-hidden="true">API</span>
+                  <span><strong>Backend Service (<code>app.py</code>)</strong> — Exposes a RESTful <code>POST /predict</code> JSON endpoint with session-gated access control.</span>
+                  <strong>Flask</strong>
+                </div>
+                <div>
+                  <span class="indicator-icon good" aria-hidden="true">UI</span>
+                  <span><strong>Telemetry Console (<code>script.js</code>)</strong> — Asynchronous Fetch API integration with live KPI recalculation and local session history.</span>
+                  <strong>Vanilla JS</strong>
+                </div>
+              </div>
+            </article>
+          </section>
+
+          <!-- FULL 18-FEATURE SPECIFICATION TABLE -->
+          <section class="panel history-panel" id="features" aria-labelledby="features-heading">
+            <div class="history-heading">
+              <div>
+                <span class="panel-kicker">03 · FEATURE SPECIFICATION</span>
+                <h2 id="features-heading">18 Extracted URL Features</h2>
+                <p>Exact feature schema passed into <code>random_forest_v3.joblib</code> during live inference.</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Feature Column</th>
+                    <th scope="col">Category</th>
+                    <th scope="col">What It Measures</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>URLLength, DomainLength, TLDLength</strong></td>
+                    <td><span class="risk-badge safe">Structural</span></td>
+                    <td>Character lengths of the full normalized URL, host domain, and top-level domain.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>IsDomainIP, NoOfSubDomain, IsHTTPS</strong></td>
+                    <td><span class="risk-badge safe">Protocol &amp; Host</span></td>
+                    <td>Detects raw IPv4 addresses in hosts, excessive subdomain nesting, and TLS/HTTPS usage.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>HasObfuscation, NoOfObfuscatedChar, ObfuscationRatio</strong></td>
+                    <td><span class="risk-badge high">Obfuscation</span></td>
+                    <td>Identifies hex percent-encoding (<code>%20</code>, <code>%40</code>) and <code>@</code> symbol redirection tricks.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>NoOfLettersInURL, LetterRatioInURL</strong></td>
+                    <td><span class="risk-badge safe">Character Distribution</span></td>
+                    <td>Count and proportion of alphabetic characters across the URL body.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>NoOfDegitsInURL, DegitRatioInURL</strong></td>
+                    <td><span class="risk-badge safe">Character Distribution</span></td>
+                    <td>Count and proportion of numeric digits often injected into randomized phishing subdomains.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>NoOfEqualsInURL, NoOfQMarkInURL, NoOfAmpersandInURL</strong></td>
+                    <td><span class="risk-badge safe">Query Syntax</span></td>
+                    <td>Tracks query string parameters (<code>=</code>, <code>?</code>, <code>&amp;</code>) used in credential harvesting payloads.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>NoOfOtherSpecialCharsInURL, SpacialCharRatioInURL</strong></td>
+                    <td><span class="risk-badge safe">Lexical Entropy</span></td>
+                    <td>Measures non-alphanumeric delimiters (hyphens, slashes, extra dots) relative to URL length.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- ML DEVELOPMENT & SYSTEM DOCUMENTARIES -->
+          <section class="panel doc-gallery-panel" id="documentaries" aria-labelledby="docs-gallery-heading">
+            <div class="history-heading">
+              <div>
+                <span class="panel-kicker">04 · PROJECT EVIDENCE &amp; SCREENSHOTS</span>
+                <h2 id="docs-gallery-heading">Development &amp; Model Documentaries</h2>
+                <p>Visual logs of model training, feature validation, and prediction analytics. Click any card to enlarge.</p>
+              </div>
+            </div>
+
+            <div class="doc-grid">
+              <figure class="doc-card">
+                <div class="doc-img-wrap">
+                  <img
+                    src="{{ url_for('static', filename='images/ss.jpg') }}"
+                    alt="Random Forest v3 Model Training and Dataset Preprocessing"
+                    loading="lazy"
+                  />
+                  <span class="doc-zoom-badge" aria-hidden="true">⤢ Expand</span>
+                </div>
+                <figcaption>
+                  <span class="doc-step">FIG 01</span>
+                  <div>
+                    <strong>Random Forest v3 Training &amp; Validation</strong>
+                    <small>Dataset preprocessing and feature extraction pipeline verification.</small>
+                  </div>
+                </figcaption>
+              </figure>
+
+              <figure class="doc-card">
+                <div class="doc-img-wrap">
+                  <img
+                    src="{{ url_for('static', filename='images/ss1.jpg') }}"
+                    alt="Live URL Scanner Inference and Classification Output"
+                    loading="lazy"
+                  />
+                  <span class="doc-zoom-badge" aria-hidden="true">⤢ Expand</span>
+                </div>
+                <figcaption>
+                  <span class="doc-step">FIG 02</span>
+                  <div>
+                    <strong>Live Classification &amp; Inference Output</strong>
+                    <small>Real-time phishing probability scoring and structural indicator checks.</small>
+                  </div>
+                </figcaption>
+              </figure>
+
+              <figure class="doc-card">
+                <div class="doc-img-wrap">
+                  <img
+                    src="{{ url_for('static', filename='images/phishing_example.png') }}"
+                    alt="Single URL Phishing Probability and Top Feature Importance Chart"
+                    loading="lazy"
+                  />
+                  <span class="doc-zoom-badge" aria-hidden="true">⤢ Expand</span>
+                </div>
+                <figcaption>
+                  <span class="doc-step">FIG 03</span>
+                  <div>
+                    <strong>Single-URL Prediction &amp; Feature Breakdown</strong>
+                    <small>Class probability split paired with the top 8 contributing PhiUSIIL features.</small>
+                  </div>
+                </figcaption>
+              </figure>
+
+              <figure class="doc-card">
+                <div class="doc-img-wrap">
+                  <img
+                    src="{{ url_for('static', filename='images/model_comparison.png') }}"
+                    alt="Multi-URL Phishing Risk Score Benchmark Chart"
+                    loading="lazy"
+                  />
+                  <span class="doc-zoom-badge" aria-hidden="true">⤢ Expand</span>
+                </div>
+                <figcaption>
+                  <span class="doc-step">FIG 04</span>
+                  <div>
+                    <strong>Multi-URL Risk Score Benchmark</strong>
+                    <small>Comparative risk scoring across legitimate and obfuscated phishing URLs.</small>
+                  </div>
+                </figcaption>
+              </figure>
+            </div>
+          </section>
+
+          <footer class="page-footer">
+            <span>© 2026 The Phish &amp; Scanner</span>
+            <span><i></i> Random Forest v3 · PhiUSIIL ML Documentation</span>
+            <a href="{{ url_for('conditions') }}">Terms &amp; Usage Policy</a>
+            <a href="{{ url_for('index') }}">Back to Dashboard →</a>
+          </footer>
+        </div>
+      </main>
+    </div>
+
+    <!-- Full-Screen Lightbox Modal -->
+    <div class="doc-lightbox" id="doc-lightbox" role="dialog" aria-modal="true" aria-label="Expanded documentary image" hidden>
+      <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close preview">×</button>
+      <img id="lightbox-img" src="" alt="" />
+      <p id="lightbox-caption"></p>
+    </div>
+  </body>
+</html>

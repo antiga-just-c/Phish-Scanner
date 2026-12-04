@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- Meta Tags for SEO and Accessibility -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b1220" />
+    <meta name="description" content="Review and accept the security terms and usage policy for The Phish & Scanner." />
+    <meta name="keywords" content="phishing, URL scanner, threat intelligence, operational terms, usage policy" />
+    <meta name="author" content="Justine C. Antiga" />
+    <title>Terms &amp; Usage Policy | The Phish &amp; Scanner</title>
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/favicon-32x32.png') }}" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/terms.css') }}" />
+    <script src="{{ url_for('static', filename='js/terms.js') }}" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#agreement">Skip to agreement</a>
+    <main class="page-shell" id="agreement">
+      <header class="topbar">
+        <a class="brand" href="{{ url_for('home') }}" aria-label="The Phish and Scanner home">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 19 6v5c0 4.6-2.9 8.2-7 10-4.1-1.8-7-5.4-7-10V6l7-3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="brand-copy"><strong>The Phish <span>&amp;</span> Scanner</strong><small>LINK SECURITY</small></span>
+        </a>
+        <span class="secure-label"><span aria-hidden="true"></span> ZERO-EXECUTION PRIVACY</span>
+      </header>
+
+      <section class="agreement-card" aria-labelledby="page-title">
+        <div class="intro">
+          <span class="eyebrow"><span></span> SECURITY &amp; USAGE POLICY</span>
+          <h1 id="page-title">Terms of Use &amp;<br /><span>Threat Intelligence Guidelines.</span></h1>
+          <p class="intro-copy">Please review these operational terms before entering the Link Intelligence Console. They outline how URL inspection is performed and the scope of automated risk scoring.</p>
+        </div>
+        
+        <div class="terms-list" aria-label="Operational terms">
+          <article class="term-item">
+            <span class="term-number">01</span>
+            <div>
+              <h2>Zero-Execution Lexical Inspection</h2>
+              <p>Submitted URLs are evaluated strictly through static lexical and structural feature extraction (Random Forest v3). The engine never visits, renders, or executes remote web pages.</p>
+            </div>
+            <span class="term-check" aria-hidden="true">✓</span>
+          </article>
+
+          <article class="term-item">
+            <span class="term-number">02</span>
+            <div>
+              <h2>Session Privacy &amp; Data Handling</h2>
+              <p>URLs submitted for classification are processed solely to generate real-time threat scores and session telemetry. Do not submit URLs containing private authentication tokens or sensitive personal secrets.</p>
+            </div>
+            <span class="term-check" aria-hidden="true">✓</span>
+          </article>
+
+          <article class="term-item">
+            <span class="term-number">03</span>
+            <div>
+              <h2>Advisory Risk Scoring</h2>
+              <p>Machine learning classifications provide probabilistic risk assessments based on known phishing patterns. Always exercise independent judgment and verify critical domains through trusted channels.</p>
+            </div>
+            <span class="term-check" aria-hidden="true">✓</span>
+          </article>
+        </div>
+
+        <form class="accept-form" action="{{ url_for('conditions') }}" method="post">
+          <label class="consent-row" for="agree-checkbox">
+            <input id="agree-checkbox" name="agree" type="checkbox" value="yes" required />
+            <span class="custom-checkbox" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="m3 8 3.2 3.2L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span>I acknowledge the operational terms and understand that ML risk scores are advisory threat indicators.</span>
+          </label>
+          <button class="continue-button" id="continue-button" type="submit" disabled>
+            <span>Accept &amp; Launch Console</span><span aria-hidden="true">→</span>
+          </button>
+          <p class="form-hint" id="form-hint">Check the box above to acknowledge and enter the Threat Intelligence Console.</p>
+        </form>
+      </section>
+
+      <footer class="page-footer">
+        <span>© 2026 The Phish &amp; Scanner</span>
+        <a href="{{ url_for('index') }}">Launch Console</a>
+      </footer>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- Meta Tags for SEO and Accessibility -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b1220" />
+    <meta name="description" content="Real-time ML-powered phishing URL detection and lexical threat intelligence platform." />
+    <meta name="keywords" content="phishing, URL scanner, threat intelligence, machine learning, random forest, PhiUSIIL dataset" />
+    <meta name="author" content="Justine C. Antiga" />
+    <title>The Phish &amp; Scanner | Threat Intelligence Console</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/favicon-32x32.png') }}" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles1.css') }}" />
+    <!-- Chart.js & html2canvas for Live Telemetry & PNG Threat Card Export -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+  </head>
+  
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar" aria-label="Sidebar navigation">
+        <a class="brand" href="#dashboard" aria-label="The Phish and Scanner console">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 19 6v5c0 4.6-2.9 8.2-7 10-4.1-1.8-7-5.4-7-10V6l7-3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="brand-copy"><strong>The Phish <span>&amp;</span> Scanner</strong><small>LINK SECURITY</small></span>
+        </a>
+
+        <p class="nav-caption">OPERATIONS</p>
+        <nav class="side-nav" aria-label="Main navigation">
+          <a class="nav-link active" href="#dashboard" aria-current="page"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.7"/><rect x="14" y="3" width="7" height="5" rx="1.5" stroke="currentColor" stroke-width="1.7"/><rect x="14" y="11" width="7" height="10" rx="1.5" stroke="currentColor" stroke-width="1.7"/><rect x="3" y="14" width="8" height="7" rx="1.5" stroke="currentColor" stroke-width="1.7"/></svg><span>Dashboard</span></a>
+          <a class="nav-link" href="#scanner"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M10 13.5a4.9 4.9 0 0 0 7 0l2-2a5 5 0 0 0-7-7L11 5.5M14 10.5a4.9 4.9 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>URL Scanner</span><span class="nav-count">LIVE</span></a>
+          <a class="nav-link" href="#history"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M3 3v5h5m4-1v5l3 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Scan History</span></a>
+          <a class="nav-link" href="{{ url_for('about') }}"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M12 16v-4m0-4h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>About &amp; Docs</span></a>
+        </nav>
+
+        <div class="sidebar-spacer"></div>
+        <div class="sidebar-note">
+          <span class="note-icon" aria-hidden="true">✓</span>
+          <p><strong>Random Forest v3 Online</strong><br />18 lexical &amp; structural URL features active.</p>
+        </div>
+        <div class="sidebar-user">
+          <span class="avatar" aria-hidden="true">SOC</span>
+          <span><strong>Threat Defense Node</strong><small>PhiUSIIL Classifier · Ready</small></span>
+          <span class="user-menu" aria-hidden="true">●</span>
+        </div>
+      </aside>
+
+      <main class="main-area" id="main-content">
+        <header class="topbar" id="dashboard">
+          <div class="breadcrumb"><span>Threat Operations</span><span aria-hidden="true">/</span><strong>Link Intelligence Console</strong></div>
+          <div class="topbar-actions">
+            <button class="icon-button mobile-menu-button" id="mobile-menu-button" type="button" aria-label="Open navigation" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+            <button class="icon-button notification-button" type="button" aria-label="System alerts"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="notification-dot"></span></button>
+            <span class="top-avatar" aria-label="Threat Defense Console">SOC</span>
+          </div>
+        </header>
+
+        <div class="dashboard-content">
+          <section class="welcome-row" aria-labelledby="page-title">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-dot"></span> REAL-TIME PHISHING TELEMETRY</p>
+              <h1 id="page-title">Threat Intelligence Console <span aria-hidden="true">✦</span></h1>
+              <p class="welcome-copy">Inspect suspicious URLs before opening. Powered by automated lexical &amp; structural feature extraction.</p>
+            </div>
+            <div class="date-chip"><span class="calendar-icon" aria-hidden="true">▦</span><span id="live-clock">ENGINE STATUS: ONLINE</span></div>
+          </section>
+
+          <!-- LIVE KPI STATS -->
+          <section class="stats-grid" aria-label="Session telemetry">
+            <article class="stat-card">
+              <div class="stat-top"><span class="stat-label">URLs Analyzed</span><span class="stat-icon blue"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M10 13.5a4.9 4.9 0 0 0 7 0l2-2a5 5 0 0 0-7-7L11 5.5M14 10.5a4.9 4.9 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span></div>
+              <div class="stat-value"><span id="stat-total">03</span> <span class="stat-change" id="stat-total-tag">Active</span></div>
+              <p class="stat-foot">Session scan volume <span class="tiny-chart chart-blue" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></p>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-top"><span class="stat-label">Verified Safe</span><span class="stat-icon green"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+              <div class="stat-value"><span id="stat-safe">02</span> <span class="stat-change" id="stat-safe-pct">67%</span></div>
+              <p class="stat-foot">Legitimate classification <span class="tiny-chart chart-green" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></p>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-top"><span class="stat-label">Phishing Detected</span><span class="stat-icon amber"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 21 19H3L12 3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 9v4m0 3h.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span></div>
+              <div class="stat-value"><span id="stat-threats">01</span> <span class="stat-change alert-change" id="stat-threat-pct">33%</span></div>
+              <p class="stat-foot">High-risk URLs flagged <span class="tiny-chart chart-amber" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></p>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-top"><span class="stat-label">Mean Risk Score</span><span class="stat-icon violet"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 18V9m5 9V5m5 13v-6m5 6V7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></div>
+              <div class="stat-value"><span id="stat-avg-risk">36</span><span class="value-unit">/100</span></div>
+              <p class="stat-foot">Lower score indicates safer URL <span class="risk-mini" aria-hidden="true"><i></i></span></p>
+            </article>
+          </section>
+
+          <!-- FEATURE 3: LIVE FEATURE RADAR / TELEMETRY CHARTS -->
+          <section class="telemetry-charts-grid" aria-label="Live risk analytics">
+            <article class="panel chart-panel">
+              <div class="panel-heading">
+                <div>
+                  <span class="panel-kicker">SESSION DISTRIBUTION</span>
+                  <h3>Threat Risk Breakdown</h3>
+                </div>
+              </div>
+              <div class="chart-canvas-wrap donut-wrap">
+                <canvas id="threatDonutChart"></canvas>
+              </div>
+            </article>
+
+            <article class="panel chart-panel">
+              <div class="panel-heading">
+                <div>
+                  <span class="panel-kicker">LEXICAL TRIGGERS</span>
+                  <h3>Top Flagged Risk Factors</h3>
+                </div>
+              </div>
+              <div class="chart-canvas-wrap bar-wrap">
+                <canvas id="riskFactorsBarChart"></canvas>
+              </div>
+            </article>
+          </section>
+
+          <!-- SCANNER & RESULT WORKSPACE -->
+          <section class="primary-grid" aria-label="URL scan tools">
+            <article class="panel scanner-panel" id="scanner" aria-labelledby="scanner-heading">
+              <div class="panel-heading">
+                <div>
+                  <span class="panel-kicker">THREAT SCANNER</span>
+                  <h2 id="scanner-heading">Analyze a URL</h2>
+                  <p>Submit a single link or batch CSV for Random Forest classification.</p>
+                </div>
+                <!-- FEATURE 2: MODE TABS -->
+                <div class="scan-mode-tabs" role="tablist" aria-label="Scan mode">
+                  <button type="button" class="mode-tab active" id="tab-single" role="tab" aria-selected="true">Single URL</button>
+                  <button type="button" class="mode-tab" id="tab-bulk" role="tab" aria-selected="false">Bulk Scan</button>
+                </div>
+              </div>
+
+              <!-- SINGLE URL SCAN FORM -->
+              <div id="single-scan-pane">
+                <form id="url-form" class="url-form" novalidate>
+                  <label for="url-input">Target Website URL</label>
+                  <div class="input-wrap" id="input-wrap">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M10 13.5a4.9 4.9 0 0 0 7 0l2-2a5 5 0 0 0-7-7L11 5.5M14 10.5a4.9 4.9 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                    <input id="url-input" name="url" type="url" inputmode="url" autocomplete="url" placeholder="https://example.com" aria-describedby="url-hint form-status" required />
+                    <button class="clear-button" id="clear-button" type="button" aria-label="Clear URL" hidden>×</button>
+                  </div>
+
+                  <!-- FEATURE 4: ONE-CLICK SAMPLE THREAT VECTORS -->
+                  <div class="sample-vectors" aria-label="Sample threat vectors">
+                    <span class="sample-label">Test vectors:</span>
+                    <button type="button" class="sample-chip safe" data-sample="https://www.github.com">Legitimate Baseline</button>
+                    <button type="button" class="sample-chip warn" data-sample="http://192.168.1.45/login/verify.php">IP-Based Host</button>
+                    <button type="button" class="sample-chip danger" data-sample="http://secure-login-update.com/auth?user=123&amp;token=%20admin">Credential Harvest</button>
+                    <button type="button" class="sample-chip danger" data-sample="http://paypal.com@evil-domain.xyz/login">@-Redirect Obfuscation</button>
+                  </div>
+
+                  <div class="form-meta">
+                    <span id="url-hint">Requires http:// or https:// prefix</span>
+                    <span class="privacy-label"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M8 10V7a4 4 0 1 1 8 0v3" stroke="currentColor" stroke-width="1.7"/></svg> Zero-execution inspection</span>
+                  </div>
+                  <button class="scan-button" type="submit">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                    <span>Run Threat Scan</span>
+                    <span class="button-arrow" aria-hidden="true">→</span>
+                  </button>
+                  <div class="form-status" id="form-status" role="status" aria-live="polite" aria-atomic="true"></div>
+                </form>
+              </div>
+
+              <!-- FEATURE 2: BULK SCAN PANE (CSV / MULTI-LINE) -->
+              <div id="bulk-scan-pane" hidden>
+                <div class="url-form">
+                  <label for="bulk-url-input">Paste URLs (10–50 links, one per line) or Upload CSV/TXT</label>
+                  <textarea id="bulk-url-input" class="bulk-textarea" rows="5" placeholder="https://www.github.com&#10;http://192.168.1.45/login/verify.php&#10;http://paypal.com@evil-domain.xyz/login"></textarea>
+                  <div class="bulk-file-row">
+                    <label class="file-upload-btn" for="bulk-file-input">
+                      <span>Upload .CSV / .TXT</span>
+                      <input type="file" id="bulk-file-input" accept=".csv,.txt" hidden />
+                    </label>
+                    <span id="bulk-count-label" class="url-hint">0 URLs queued (max 50)</span>
+                  </div>
+                  <div class="bulk-action-row">
+                    <button class="scan-button" id="run-bulk-btn" type="button">
+                      <span>Run Batch Analysis</span>
+                      <span class="button-arrow" aria-hidden="true">→</span>
+                    </button>
+                    <button class="export-csv-btn" id="export-csv-btn" type="button" hidden>
+                      Export CSV Report ↓
+                    </button>
+                  </div>
+                  <div class="form-status" id="bulk-status" role="status" aria-live="polite"></div>
+                </div>
+              </div>
+
+              <div class="scanner-footnote"><span class="info-mark" aria-hidden="true">i</span><span>Safe inspection: URLs are analyzed lexically without opening or executing remote page content.</span></div>
+            </article>
+
+            <!-- CLASSIFICATION RESULT & THREAT INTELLIGENCE CARD -->
+            <article class="panel result-panel" id="threat-card-export" aria-labelledby="result-heading">
+              <div class="panel-heading result-heading-row">
+                <div>
+                  <span class="panel-kicker">CLASSIFICATION OUTPUT</span>
+                  <h2 id="result-heading">Risk assessment</h2>
+                </div>
+                <span class="preview-badge" id="result-model-meta">RF MODEL V3</span>
+              </div>
+
+              <div class="result-content" id="result-content">
+                <div class="score-area"><div class="score-ring" aria-label="Awaiting target URL"><div><strong>--</strong><span>/ 100</span></div></div><div class="score-description"><span class="result-state"><i></i> SYSTEM READY</span><h3>Awaiting target URL <span class="sample-tag">STANDBY</span></h3><p>Enter a URL in the scanner to compute phishing probability and inspect structural indicators.</p></div></div>
+                <div class="result-divider"></div>
+                <div class="indicator-list"><div><span class="indicator-icon good" aria-hidden="true">✓</span><span>HTTPS Encryption</span><strong>Standby</strong></div><div><span class="indicator-icon good" aria-hidden="true">✓</span><span>Obfuscation Check</span><strong>Standby</strong></div><div><span class="indicator-icon good" aria-hidden="true">✓</span><span>Subdomain Depth</span><strong>Standby</strong></div></div>
+              </div>
+
+              <!-- FEATURE 1: INTERACTIVE "EXPLAIN WHY" URL ANATOMY BAR -->
+              <div class="anatomy-section" id="anatomy-section" hidden>
+                <div class="anatomy-header">
+                  <span class="panel-kicker">URL ANATOMY BREAKDOWN</span>
+                  <span class="anatomy-hint">Hover segments for RF indicators</span>
+                </div>
+                <div class="url-anatomy-bar" id="url-anatomy-bar" aria-label="Color-coded URL structure"></div>
+              </div>
+
+              <!-- FEATURE 5: EXPORT THREAT CARD & 18-FEATURE VECTOR TOGGLE -->
+              <div class="threat-card-controls" id="threat-card-controls" data-html2canvas-ignore="true" hidden>
+                <button type="button" class="intel-btn secondary" id="toggle-features-btn" aria-expanded="false">
+                  <span>View 18 Raw Features</span>
+                </button>
+                <button type="button" class="intel-btn primary" id="download-card-btn">
+                  <span>Download Threat Card (PNG)</span>
+                </button>
+              </div>
+
+              <div class="raw-features-drawer" id="raw-features-drawer" hidden>
+                <div class="drawer-header">
+                  <span>PhiUSIIL Input Vector (<code>random_forest_v3.joblib</code>)</span>
+                  <a href="{{ url_for('about') }}">Feature Docs ↗</a>
+                </div>
+                <div class="raw-features-grid" id="raw-features-grid"></div>
+              </div>
+
+              <div class="result-disclaimer"><span aria-hidden="true">ⓘ</span> Automated heuristic scoring — combine with domain verification before trusting sensitive logins.</div>
+            </article>
+          </section>
+
+          <!-- SCAN HISTORY & BULK RESULTS TABLE -->
+          <section class="panel history-panel" id="history" aria-labelledby="history-heading">
+            <div class="history-heading"><div><span class="panel-kicker">TELEMETRY LOG</span><h2 id="history-heading">Recent scan history</h2><p>Click any logged URL to reload and re-evaluate it in the scanner.</p></div><button class="view-all-button" id="history-filter" type="button">Show all <span aria-hidden="true">↗</span></button></div>
+            <div class="table-wrap"><table><thead><tr><th scope="col">URL</th><th scope="col">Timestamp</th><th scope="col">Verdict</th><th scope="col">Risk Score</th><th scope="col"><span class="visually-hidden">Action</span></th></tr></thead><tbody id="history-body">
+              <tr class="history-row" data-url="https://accounts.google.com" data-score="12" data-safe="true"><td><span class="table-link-icon" aria-hidden="true">↗</span><span class="domain-cell"><strong>accounts.google.com</strong><small>https://accounts.google.com</small></span></td><td>Baseline Check</td><td><span class="risk-badge safe"><i></i> Low risk <em>VERIFIED</em></span></td><td><span class="score-value">12</span><span class="score-outof">/100</span></td><td><button class="row-action" type="button" aria-label="Scan accounts.google.com">↗</button></td></tr>
+              <tr class="history-row" data-url="http://secure-login-update-account.paypal-verify.com/login?id=8839201&session=true" data-score="86" data-safe="false"><td><span class="table-link-icon warning" aria-hidden="true">↗</span><span class="domain-cell"><strong>secure-login-update-account.paypal-verify.com</strong><small>http://secure-login-update-account.paypal-verify.com/login?id=8839201&amp;session=true</small></span></td><td>Baseline Check</td><td><span class="risk-badge high"><i></i> High risk <em>FLAGGED</em></span></td><td><span class="score-value">86</span><span class="score-outof">/100</span></td><td><button class="row-action" type="button" aria-label="Scan paypal-verify.com">↗</button></td></tr>
+              <tr class="history-row" data-url="https://www.wikipedia.org" data-score="9" data-safe="true"><td><span class="table-link-icon" aria-hidden="true">↗</span><span class="domain-cell"><strong>www.wikipedia.org</strong><small>https://www.wikipedia.org</small></span></td><td>Baseline Check</td><td><span class="risk-badge safe"><i></i> Low risk <em>VERIFIED</em></span></td><td><span class="score-value">09</span><span class="score-outof">/100</span></td><td><button class="row-action" type="button" aria-label="Scan www.wikipedia.org">↗</button></td></tr>
+            </tbody></table></div>
+            <div class="history-mobile-note"><span class="info-mark" aria-hidden="true">i</span> New scans are logged automatically at the top of this table.</div>
+          </section>
+
+          <footer class="page-footer">
+            <span>© 2026 The Phish &amp; Scanner</span>
+            <span><i></i> Random Forest v3 · Real-Time URL Threat Intelligence</span>
+            <a href="{{ url_for('about') }}">Model Documentation</a>
+            <a href="{{ url_for('conditions') }}">Terms &amp; Usage Policy</a>
+            <a href="#dashboard">Back to top ↑</a>
+          </footer>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
